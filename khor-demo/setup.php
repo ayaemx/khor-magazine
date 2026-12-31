@@ -29,6 +29,7 @@ update_option( 'timezone_string', 'Asia/Dubai' );
 update_option( 'khor_look_switch', 1 );
 wp_update_user( array( 'ID' => 1, 'display_name' => 'Aya Emad', 'nickname' => 'Aya Emad' ) );
 update_user_meta( 1, 'khor_name_ar', 'آية عماد' );
+update_user_meta( 1, 'show_admin_bar_front', 'false' );
 
 // Remove WordPress's own sample content.
 foreach ( array( 'hello-world' => 'post', 'sample-page' => 'page' ) as $khor_slug => $khor_type ) {

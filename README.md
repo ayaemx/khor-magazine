@@ -2,7 +2,7 @@
 
 A bilingual (English and Arabic) magazine for WordPress: a block theme and a companion plugin, both written from scratch. A personal project with sample stories.
 
-**[Open the live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/ayaemx/khor-magazine/main/blueprint.json)**. It starts a private copy in your browser and can take a minute.
+**[Open the live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/ayaemx/khor-magazine/main/blueprint.json&mode=seamless)**. It starts a private copy in your browser and can take a minute.
 
 ## The brief
 
