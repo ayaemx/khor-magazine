@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "khor/cover",
+	"version": "1.0.0",
+	"title": "Cover story",
+	"category": "theme",
+	"description": "The newest story, with its translated headline beside it.",
+	"textdomain": "khor-toolkit",
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"editorScript": "khor-editor",
+	"render": "file:./render.php"
+}

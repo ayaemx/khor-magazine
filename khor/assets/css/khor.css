@@ -1,0 +1,88 @@
+/* Khor. Logical properties throughout: the same rules lay out English and Arabic. */
+
+:where(a, button, select, input):focus-visible { outline: 3px solid var(--wp--preset--color--marigold); outline-offset: 3px; box-shadow: 0 0 0 3px var(--wp--preset--color--ink); }
+.wp-site-blocks { overflow-x: clip; }
+:root :where(.wp-site-blocks) > * { margin-block-start: 0; }
+[lang="ar"] { line-height: 1.85; }
+[lang="ar"] :is(h1, h2, h3), :is(h1, h2, h3)[lang="ar"] { letter-spacing: 0; line-height: 1.4; }
+
+/* Masthead: the two names stand on one waterline. */
+.khor-masthead { position: relative; }
+.khor-masthead::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 6px; background: linear-gradient(var(--wp--preset--color--hull) 50%, var(--wp--preset--color--creek) 50%); }
+.khor-wordmark { display: flex; align-items: baseline; gap: .35em; margin: 0; font-family: var(--wp--preset--font-family--display); font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.khor-wordmark a { display: inline-flex; align-items: baseline; gap: .3em; color: inherit; text-decoration: none; }
+.khor-wordmark [lang="ar"] { color: var(--wp--preset--color--hull); letter-spacing: 0; line-height: 1; }
+.khor-masthead .wp-block-navigation a { padding-block: .5rem; }
+.khor-masthead .wp-block-navigation a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+
+/* Cover story. */
+.khor-cover__image { display: block; width: 100%; height: clamp(260px, 52vw, 620px); object-fit: cover; object-position: 50% 35%; }
+.khor-cover__titles { box-sizing: content-box; max-width: 1240px; margin-inline: auto; padding: 1.75rem var(--wp--preset--spacing--40) 0; display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.5rem 4rem; align-items: start; }
+.khor-cover__titles h2 { margin: 0 0 .75rem; font-size: var(--wp--preset--font-size--cover); }
+.khor-cover__titles [lang="ar"] h2 { font-size: clamp(1.7rem, 3.4vw, 2.75rem); }
+.khor-cover__titles p { margin: 0 0 .75rem; max-width: 36em; }
+.khor-cover a, .khor-card a { color: inherit; text-decoration: none; }
+.khor-cover a:hover, .khor-card a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+
+/* A row of stories. No gap between images, so the waterline runs through the row. */
+.khor-row__heading { margin: 0 0 1.25rem; }
+.khor-row__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--khor-columns, 3), minmax(0, 1fr)); gap: 2.5rem 0; }
+.khor-card { position: relative; display: flex; flex-direction: column; margin: 0; }
+.khor-card__image { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; background: var(--wp--preset--color--creek); }
+.khor-card__body { padding-block-start: 1rem; padding-inline-end: 2rem; }
+.khor-card h3 { margin: 0 0 .5rem; font-size: var(--wp--preset--font-size--large); }
+.khor-card h3 a::after { content: ""; position: absolute; inset: 0; }
+.khor-card p { margin: 0 0 .5rem; }
+.khor-meta { font-family: var(--wp--preset--font-family--display); font-size: var(--wp--preset--font-size--small); color: var(--wp--preset--color--quiet); line-height: 1.5; }
+.khor-meta a { color: var(--wp--preset--color--hull); }
+p.khor-meta { margin-block: 0; }
+.khor-meta__list { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+
+/* Story finder. */
+.khor-finder { background: var(--wp--preset--color--creek); padding: var(--wp--preset--spacing--50) var(--wp--preset--spacing--40); }
+.khor-finder__inner { max-width: 1240px; margin-inline: auto; }
+.khor-finder h2 { margin: 0 0 1.25rem; }
+.khor-finder form { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin-block-end: 1.5rem; font-family: var(--wp--preset--font-family--display); font-size: var(--wp--preset--font-size--small); }
+.khor-finder label { display: grid; gap: .35rem; font-weight: 600; }
+.khor-finder :is(select, button) { min-height: 48px; padding-inline: 1rem; font: inherit; border: 2px solid var(--wp--preset--color--ink); border-radius: 0; background: #fff; color: var(--wp--preset--color--ink); }
+.khor-finder select { min-width: 12rem; font-weight: 400; }
+.khor-finder button { background: var(--wp--preset--color--ink); color: #fff; font-weight: 600; cursor: pointer; }
+.khor-finder button:hover { background: var(--wp--preset--color--hull); }
+.khor-finder .khor-meta { color: var(--wp--preset--color--ink); margin-block-end: 1rem; }
+.khor-finder [aria-busy="true"] { opacity: .5; }
+
+/* Single story. */
+.khor-story .wp-block-post-featured-image { margin-block: 0; }
+.khor-story .wp-block-post-featured-image img { width: 100%; height: clamp(240px, 48vw, 600px); object-fit: cover; object-position: 50% 35%; }
+.khor-standfirst, .khor-standfirst p { font-size: var(--wp--preset--font-size--large); line-height: 1.5; margin-block: .75rem; }
+.wp-block-quote { color: var(--wp--preset--color--hull); font-family: var(--wp--preset--font-family--display); font-weight: 600; }
+.wp-block-quote p { margin: 0; }
+.wp-block-quote { margin-block: 2.5rem; }
+
+/* Before and after. */
+.khor-compare { position: relative; display: grid; margin: 0; border: 2px solid var(--wp--preset--color--ink); }
+.khor-compare img { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
+.khor-compare__after { clip-path: inset(0 0 0 var(--khor-split, 50%)); }
+.khor-compare__line { grid-area: 1 / 1; justify-self: start; width: 4px; margin-inline-start: calc(var(--khor-split, 50%) - 2px); background: var(--wp--preset--color--marigold); pointer-events: none; }
+.khor-compare-range { width: 100%; height: 44px; margin-block: .5rem 0; accent-color: var(--wp--preset--color--hull); }
+.khor-compare-labels { display: flex; justify-content: space-between; }
+
+/* Look switch, shown only on the demo. */
+.khor-look { background: var(--wp--preset--color--ink); color: #fff; padding: .6rem var(--wp--preset--spacing--40); font-family: var(--wp--preset--font-family--display); font-size: .9rem; display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: space-between; }
+.khor-look a { color: #fff; font-weight: 600; }
+
+.khor-footer { background: var(--wp--preset--color--ink); color: #fff; }
+.khor-footer a { color: #fff; }
+
+@media (max-width: 900px) {
+	.khor-row__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.khor-cover__titles { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+	.khor-row__grid { grid-template-columns: 1fr; }
+	.khor-card__body { padding-inline-end: 0; }
+	.khor-finder label, .khor-finder select, .khor-finder button { width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+	html { scroll-behavior: smooth; }
+}

@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "khor/story-meta",
+	"version": "1.0.0",
+	"title": "Story details",
+	"category": "theme",
+	"description": "Author, date, reading time and a link to the translation.",
+	"textdomain": "khor-toolkit",
+	"attributes": {},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "khor-editor",
+	"render": "file:./render.php",
+	"usesContext": [
+		"postId"
+	]
+}

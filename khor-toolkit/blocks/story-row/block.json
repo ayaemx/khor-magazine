@@ -1,0 +1,53 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "khor/story-row",
+	"version": "1.0.0",
+	"title": "Story row",
+	"category": "theme",
+	"description": "A row of stories in one language.",
+	"textdomain": "khor-toolkit",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"lang": {
+			"type": "string",
+			"enum": [
+				"en",
+				"ar"
+			],
+			"default": "en"
+		},
+		"topic": {
+			"type": "string",
+			"default": ""
+		},
+		"count": {
+			"type": "integer",
+			"default": 3
+		},
+		"offset": {
+			"type": "integer",
+			"default": 0
+		},
+		"source": {
+			"type": "string",
+			"enum": [
+				"latest",
+				"main"
+			],
+			"default": "latest"
+		},
+		"excludeCurrent": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "khor-editor",
+	"render": "file:./render.php"
+}

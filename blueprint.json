@@ -1,0 +1,59 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Khor, a bilingual magazine",
+		"author": "ayaemx",
+		"description": "Block theme and companion plugin with English and Arabic sample stories."
+	},
+	"landingPage": "/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "6.8"
+	},
+	"login": false,
+	"steps": [
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "git:directory",
+				"url": "https://github.com/ayaemx/khor-magazine",
+				"ref": "main",
+				"refType": "branch",
+				"path": "khor"
+			},
+			"options": {
+				"activate": true,
+				"targetFolderName": "khor"
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/ayaemx/khor-magazine",
+				"ref": "main",
+				"refType": "branch",
+				"path": "khor-toolkit"
+			},
+			"options": {
+				"activate": true,
+				"targetFolderName": "khor-toolkit"
+			}
+		},
+		{
+			"step": "writeFiles",
+			"writeToPath": "/wordpress/wp-content/khor-demo",
+			"filesTree": {
+				"resource": "git:directory",
+				"url": "https://github.com/ayaemx/khor-magazine",
+				"ref": "main",
+				"refType": "branch",
+				"path": "khor-demo"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php define( 'KHOR_DEMO_RUN', true ); require '/wordpress/wp-load.php'; require '/wordpress/wp-content/khor-demo/setup.php';"
+		}
+	]
+}

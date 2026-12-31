@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "khor/compare",
+	"version": "1.0.0",
+	"title": "Before and after",
+	"category": "theme",
+	"description": "Two pictures with a slider between them.",
+	"textdomain": "khor-toolkit",
+	"attributes": {
+		"before": {
+			"type": "string",
+			"default": ""
+		},
+		"after": {
+			"type": "string",
+			"default": ""
+		},
+		"beforeLabel": {
+			"type": "string",
+			"default": "Before"
+		},
+		"afterLabel": {
+			"type": "string",
+			"default": "After"
+		},
+		"description": {
+			"type": "string",
+			"default": ""
+		},
+		"width": {
+			"type": "integer",
+			"default": 1240
+		},
+		"height": {
+			"type": "integer",
+			"default": 775
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "khor-editor",
+	"render": "file:./render.php",
+	"viewScript": "file:./compare.js"
+}
